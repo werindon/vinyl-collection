@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinyl Collection</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#fff;margin:0}
+.t{font-family:'Playfair Display',serif}
+.c{transition:all.4s cubic-bezier(.34,1.56,.64,1);aspect-ratio:1;object-fit:cover}
+.c:hover{transform:scale(1.08)rotate(3deg);box-shadow:0 25px 50px -12px#0006}
+.m{animation:pop.4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body class="min-h-screen">
+
+<nav class="fixed top-0 inset-x-0 z-50 bg-black/80 backdrop-blur border-b border-zinc-800">
+<div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+<div class="text-3xl t tracking-wide">VINYL COLLECTION</div>
+<div class="flex gap-8 text-sm uppercase tracking-wider">
+<a href="#" onclick="all()">Главная</a>
+<a href="#g">Жанры</a>
+<a href="#c">Контакты</a>
+</div>
+</div>
+</nav>
+
+<header class="h-screen flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('https://picsum.photos/id/1015/2000')] bg-cover opacity-40"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/80 to-black"></div>
+<div class="relative text-center px-6 z-10">
+<h1 class="t text-7xl md:text-9xl tracking-tight mb-6 leading-tight">Коллекция<br>Винила</h1>
+<p class="text-2xl md:text-3xl text-zinc-400 max-w-lg mx-auto">1969–2025</p>
+<button onclick="document.getElementById('g').scrollIntoView({behavior:'smooth'})" class="mt-10 px-10 py-4 border border-white/40 hover:border-amber-400 text-sm uppercase tracking-widest rounded-full transition">Выбрать жанр</button>
+</div>
+</header>
+
+<section id="g" class="py-20 px-6 max-w-7xl mx-auto text-center">
+<h2 class="text-5xl t mb-10">Жанры</h2>
+<div class="flex flex-wrap gap-4 justify-center">
+<button onclick="f('Все')" class="px-8 py-3 rounded-full border border-white/30 hover:border-amber-400 bg-white text-black hover:bg-transparent hover:text-amber-400 transition">Все</button>
+<button onclick="f('Рок')" class="px-8 py-3 rounded-full border border-white/30 hover:border-amber-400 transition">Рок</button>
+<button onclick="f('Джаз')" class="px-8 py-3 rounded-full border border-white/30 hover:border-amber-400 transition">Джаз</button>
+<button onclick="f('Хип-Хоп')" class="px-8 py-3 rounded-full border border-white/30 hover:border-amber-400 transition">Хип-Хоп</button>
+</div>
+</section>
+
+<section class="px-6 pb-20 max-w-7xl mx-auto">
+<h2 id="t" class="text-5xl t text-center mb-12">Все альбомы</h2>
+<div id="grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
+</section>
+
+<div id="m" class="hidden fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4">
+<div class="m bg-zinc-900 max-w-4xl w-full rounded-3xl relative overflow-hidden">
+<button onclick="cl()" class="absolute top-4 right-6 text-4xl text-white/70 hover:text-white z-10">×</button>
+<div class="grid md:grid-cols-2 gap-8 p-8">
+<div>
+<img id="cv" class="w-full rounded-2xl shadow-2xl" alt="">
+<div class="flex gap-3 mt-4">
+<img id="p1" onclick="document.getElementById('cv').src=this.src" class="w-1/3 rounded-xl cursor-pointer hover:opacity-80" alt="">
+<img id="p2" onclick="document.getElementById('cv').src=this.src" class="w-1/3 rounded-xl cursor-pointer hover:opacity-80" alt="">
+<img id="p3" onclick="document.getElementById('cv').src=this.src" class="w-1/3 rounded-xl cursor-pointer hover:opacity-80" alt="">
+</div>
+</div>
+<div class="flex flex-col justify-center">
+<h2 id="tt" class="text-4xl t mb-2"></h2>
+<p id="ar" class="text-2xl text-amber-400"></p>
+<p id="ds" class="mt-6 text-zinc-300 leading-relaxed"></p>
+</div>
+</div>
+</div>
+</div>
+
+<footer id="c" class="bg-black py-20 text-center border-t border-zinc-800">
+<div class="max-w-7xl mx-auto px-6">
+<h2 class="text-5xl t mb-8">Связаться</h2>
+<div class="flex flex-col md:flex-row gap-10 justify-center text-xl">
+<a href="https://t.me/твой_ник" target="_blank" class="hover:text-amber-400">Telegram</a>
+<a href="tel:+79161234567" class="hover:text-amber-400">Телефон</a>
+</div>
+<p class="mt-16 text-zinc-600 text-sm">© 2026</p>
+</div>
+</footer>
+
+<script>
+const a=[{t:"Led Zeppelin",r:"Led Zeppelin",g:"Рок",c:"https://picsum.photos/id/29/600",p:["https://picsum.photos/id/29/600","https://picsum.photos/id/30/600","https://picsum.photos/id/31/600"],d:"Дебют 1969. Сырой блюз-рок → фундамент хард-рока. 36 ч."},{t:"Kind of Blue",r:"Miles Davis",g:"Джаз",c:"https://picsum.photos/id/160/600",p:["https://picsum.photos/id/160/600","https://picsum.photos/id/161/600","https://picsum.photos/id/162/600"],d:"Модальный джаз 1959. Самый продаваемый джазовый альбом."}];
+const gr=document.getElementById("grid"),ti=document.getElementById("t");
+function rd(f){gr.innerHTML="";f.forEach(x=>{let e=document.createElement("div");e.className="cursor-pointer group";e.innerHTML=`<img src="${x.c}" class="c w-full rounded-3xl" alt="${x.t}"><p class="mt-3 text-zinc-400 group-hover:text-amber-400">${x.r}</p><p class="t text-xl mt-1">${x.t}</p>`;e.onclick=()=>op(x);gr.appendChild(e)})}function f(j){ti.textContent=j==="Все"?"Все альбомы":j;rd(j==="Все"?a:a.filter(x=>x.g===j))}function all(){f("Все");scrollTo({top:0,behavior:"smooth"})}function op(x){document.getElementById("m").classList.remove("hidden");document.getElementById("cv").src=x.c;document.getElementById("p1").src=x.p[0];document.getElementById("p2").src=x.p[1];document.getElementById("p3").src=x.p[2];document.getElementById("tt").textContent=x.t;document.getElementById("ar").textContent=x.r;document.getElementById("ds").textContent=x.d}function cl(){document.getElementById("m").classList.add("hidden")}rd(a);
+</script>
+</body>
+</html>
